@@ -114,21 +114,18 @@
           </div>
           <div class="timeline-role">Software Engineer I — AI Developer</div>
           <ul class="timeline-bullets">
-            <li>Designed and shipped two FastAPI-based AI/backend systems to production — <strong>voyanti-risk-engine</strong> and <strong>basecamp-chatbot</strong> — covering geospatial risk intelligence and a hybrid-retrieval RAG chatbot.</li>
-            <li>Building AI agents and workflow orchestration pipelines using the LLMs to support enterprise use cases.</li>
+            <li>Designed and shipped two FastAPI-based AI/backend systems to production — <strong>basecamp-chatbot</strong> (hybrid-retrieval RAG chatbot) and <strong>voyanti-risk-engine</strong> (geospatial risk intelligence).</li>
 
-            <li><strong>voyanti-risk-engine:</strong> architected a geospatial risk intelligence microservice for the voyanti.ai platform, aggregating real-time threat data from USGS, GDACS, OpenWeather, and an internal TravelRiskModule.</li>
-            <li>Designed a PostgreSQL + PostGIS database layer with 17 Alembic migration revisions and async SQLAlchemy (asyncpg) for high-throughput geospatial queries; integrated AWS SQS, SNS, and Kinesis Firehose for event-driven risk data processing and log analytics.</li>
-            <li>Embedded Anthropic Claude (claude-haiku) as an LLM engine for auto-generating natural-language risk summaries; exposed 20+ REST endpoints with CI/CD across dev, UAT, and prod via GitHub Actions and SonarQube.</li>
+            <li><strong>basecamp-chatbot:</strong> built a production RAG chatbot over company policy documents in Google Drive, served to the Basecamp web app, Slack and a voice (STT → RAG → TTS) endpoint, with an LLM router that classifies each message into 7 intents so greetings and live-data questions never trigger retrieval.</li>
+            <li>Raised answer accuracy from <strong>~70–80% to 95%+</strong>: dense-only search degraded as the document set grew, even with a larger <em>k</em>. Replacing it with <strong>hybrid retrieval</strong> (dense + BM25 fused via weighted <strong>Reciprocal Rank Fusion</strong>) beat it with a smaller <em>k</em>, which also cut prompt size. Fusion weights were tuned with a benchmark sweep to a retrieval <strong>MRR of 0.912</strong>.</li>
+            <li>Cut query response time from <strong>5–8 s to 2–5 s</strong> by removing LangChain and moving embeddings to <strong>FastEmbed</strong> (ONNX, no PyTorch), which also shrank the dependency footprint.</li>
+            <li>Ingested <strong>DOCX</strong> instead of PDF to preserve section and subsection structure, then chunked with heading-path prefixes for cleaner, better-grounded retrieval.</li>
+            <li>Added live Basecamp lookups (WFH, leave, birthdays) by forwarding the user&rsquo;s JWT server-side so the token never reaches an LLM prompt.</li>
+            <li>Built a retrieval benchmark suite and an end-to-end RAG harness scored by an LLM judge (faithfulness, relevance, correctness), gated in CI at an 80% pass rate; replaced Langfuse with a custom <code>trace_id</code>-linked logging schema and a Jinja2 log viewer.</li>
 
-            <li><strong>basecamp-chatbot:</strong> built a production RAG chatbot that answers questions from documents in a Google Drive folder, served via FastAPI with a Groq-hosted LLM, LLM-based greeting/query intent classification, and per-user conversation history.</li>
-            <li>Using <strong>DOCX</strong> for ingestion to keep their section and subsection structure, giving cleaner, better-grounded chunks in ChromaDB.</li>
-            <li>Implemented <strong>hybrid retrieval</strong> — sparse (keyword) plus dense (embedding) search — with <strong>Reciprocal Rank Fusion (RRF)</strong> to produce the final ranking; kept the stack lightweight by replacing LangChain with <strong>FastEmbed</strong> for embeddings and managing the project with <strong>uv</strong>.</li>
-            <li>Replaced Langfuse with a custom logging schema covering application logs and LLM logs, plus a <strong>Jinja2</strong>-rendered, filterable log viewer served from an API endpoint as a lightweight web page.</li>
-            <li>Built a retrieval-testing suite and an end-to-end RAG test harness (ingestion → indexing → retrieval → generation) evaluated against a golden dataset.</li>
-
-            <li>Implementing high-performance Python microservices for model inference, embedding generation, and data processing.</li>
-            <li>Managing version control, CI/CD pipelines, and testing workflows using Git to ensure reliable and maintainable deployments.</li>
+            <li><strong>voyanti-risk-engine:</strong> architected a geospatial risk intelligence microservice for the voyanti.ai platform, aggregating live threat data from <strong>4 sources</strong> (USGS, GDACS, OpenWeather and an internal TravelRiskModule) into PostgreSQL + PostGIS and serving it through <strong>20+ REST endpoints</strong> with radius, country and free-text search.</li>
+            <li>Integrated the platform&rsquo;s existing AWS infrastructure in code — consuming events from SQS, publishing critical-risk alerts to SNS and streaming logs to Kinesis Firehose — and added circuit breakers, rate limiting and response caching so third-party API failures don&rsquo;t cascade.</li>
+            <li>Integrated Anthropic Claude (Haiku) to auto-generate natural-language risk summaries, and shipped through GitHub Actions CI/CD across dev, UAT and prod with SonarQube static analysis.</li>
           </ul>
         </div>
 
@@ -346,10 +343,40 @@
             <span class="tag">Pytest</span>
           </div>
         </div>
- 
+
         <!-- Project 3 -->
         <div class="project-card reveal">
-          <div class="project-num">03 / Full-Stack &amp; Fintech</div>
+          <div class="project-num">03 / Agentic AI &amp; Research</div>
+          <div class="project-title">Personal Web Research Agent (Lite)</div>
+          <div class="project-desc">
+            Multi-user web research assistant: a planner LLM proposes search queries, a tool-using researcher agent searches the web and reads pages, and a synthesizer writes a report with numbered inline citations, with follow-up Q&amp;A on finished reports. Rebuilt from my LangGraph/LangChain version without heavy frameworks so it fits a free-tier FastAPI Cloud deployment. Bring-your-own-key across Groq, OpenAI, Gemini and Anthropic with Fernet-encrypted keys, async background jobs with live progress and cancellation, argon2id + JWT auth, and Alembic migrations through GitHub Actions.
+          </div>
+          <div class="project-tech">
+            <span class="tag">FastAPI</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">SQLAlchemy Async</span>
+            <span class="tag">Alembic</span>
+            <span class="tag">AI Agents</span>
+            <span class="tag">Tool Calling</span>
+            <span class="tag">Groq</span>
+            <span class="tag">OpenAI</span>
+            <span class="tag">Gemini</span>
+            <span class="tag">Anthropic Claude</span>
+            <span class="tag">httpx</span>
+            <span class="tag">BeautifulSoup</span>
+            <span class="tag">Argon2</span>
+            <span class="tag">JWT</span>
+            <span class="tag">Brevo</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">GitHub Actions</span>
+            <span class="tag">uv</span>
+            <span class="tag">Python</span>
+          </div>
+        </div>
+ 
+        <!-- Project 4 -->
+        <div class="project-card reveal">
+          <div class="project-num">04 / Full-Stack &amp; Fintech</div>
           <div class="project-title">Async Coin</div>
           <div class="project-desc">
             Full-stack crypto tracker. An async FastAPI backend syncs the top 1,000 coins from CoinGecko into PostgreSQL as append-only snapshots, building price history over time. Features JWT authentication with Brevo email verification and password reset, per-route rate limiting, and a personal watchlist with price alerts. Alembic migrations run through GitHub Actions; deployed on FastAPI Cloud with a Neon database and a vanilla JS frontend on GitHub Pages.
@@ -368,9 +395,9 @@
           </div>
         </div>
  
-        <!-- Project 4 -->
+        <!-- Project 5 -->
         <div class="project-card reveal">
-          <div class="project-num">04 / AI &amp; Legal Tech</div>
+          <div class="project-num">05 / AI &amp; Legal Tech</div>
           <div class="project-title">RAG System for Nepali Law</div>
           <div class="project-desc">
             Semantic legal document search and context-aware Q&A system built by scraping, parsing, and structuring Nepal Kanun Patrika documents into a vector database. Deployed as a live demo on Hugging Face Spaces.
@@ -384,9 +411,9 @@
           </div>
         </div>
  
-        <!-- Project 5 -->
+        <!-- Project 6 -->
         <div class="project-card reveal">
-          <div class="project-num">05 / AI Tooling</div>
+          <div class="project-num">06 / AI Tooling</div>
           <div class="project-title">CV Screening Tool</div>
           <div class="project-desc">
             AI-powered resume screening web tool that uses LLMs and RAG to intelligently analyze and rank candidate resumes against job descriptions — automating a time-intensive HR workflow.
@@ -400,9 +427,9 @@
           </div>
         </div>
  
-        <!-- Project 6 -->
+        <!-- Project 7 -->
         <div class="project-card reveal">
-          <div class="project-num">06 / Computer Vision</div>
+          <div class="project-num">07 / Computer Vision</div>
           <div class="project-title">Fruits &amp; Vegetables Weight Estimator</div>
           <div class="project-desc">
             System to estimate volume and weight of fruits and vegetables from images using depth estimation, object segmentation, and classification. Volume-density mapping produces final weight output.
@@ -415,9 +442,9 @@
           </div>
         </div>
  
-        <!-- Project 7 -->
+        <!-- Project 8 -->
         <div class="project-card reveal">
-          <div class="project-num">07 / Cybersecurity &amp; DL</div>
+          <div class="project-num">08 / Cybersecurity &amp; DL</div>
           <div class="project-title">IoT Network Intrusion Detection</div>
           <div class="project-desc">
             Deep learning-based intrusion detection system for IoT networks. Applied SMOTE for class balancing, mRMR for feature selection, and a hybrid architecture using convolutional, recurrent, and attention layers.
@@ -431,9 +458,9 @@
           </div>
         </div>
  
-        <!-- Project 8 -->
+        <!-- Project 9 -->
         <div class="project-card reveal">
-          <div class="project-num">08 / Research &amp; ML</div>
+          <div class="project-num">09 / Research &amp; ML</div>
           <div class="project-title">Disaster Tweet Classification</div>
           <div class="project-desc">
             NLP classification system to detect disaster-related tweets using BERT (TensorFlow + Hugging Face). Research published in a peer-reviewed IEEE conference paper.
