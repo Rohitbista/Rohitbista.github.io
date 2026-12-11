@@ -114,21 +114,18 @@
           </div>
           <div class="timeline-role">Software Engineer I — AI Developer</div>
           <ul class="timeline-bullets">
-            <li>Designed and shipped two FastAPI-based AI/backend systems to production — <strong>voyanti-risk-engine</strong> and <strong>basecamp-chatbot</strong> — covering geospatial risk intelligence and a hybrid-retrieval RAG chatbot.</li>
-            <li>Building AI agents and workflow orchestration pipelines using the LLMs to support enterprise use cases.</li>
+            <li>Designed and shipped two FastAPI-based AI/backend systems to production — <strong>basecamp-chatbot</strong> (hybrid-retrieval RAG chatbot) and <strong>voyanti-risk-engine</strong> (geospatial risk intelligence).</li>
 
-            <li><strong>voyanti-risk-engine:</strong> architected a geospatial risk intelligence microservice for the voyanti.ai platform, aggregating real-time threat data from USGS, GDACS, OpenWeather, and an internal TravelRiskModule.</li>
-            <li>Designed a PostgreSQL + PostGIS database layer with 17 Alembic migration revisions and async SQLAlchemy (asyncpg) for high-throughput geospatial queries; integrated AWS SQS, SNS, and Kinesis Firehose for event-driven risk data processing and log analytics.</li>
-            <li>Embedded Anthropic Claude (claude-haiku) as an LLM engine for auto-generating natural-language risk summaries; exposed 20+ REST endpoints with CI/CD across dev, UAT, and prod via GitHub Actions and SonarQube.</li>
+            <li><strong>basecamp-chatbot:</strong> built a production RAG chatbot over company policy documents in Google Drive, served to the Basecamp web app, Slack and a voice (STT → RAG → TTS) endpoint, with an LLM router that classifies each message into 7 intents so greetings and live-data questions never trigger retrieval.</li>
+            <li>Raised answer accuracy from <strong>~70–80% to 95%+</strong>: dense-only search degraded as the document set grew, even with a larger <em>k</em>. Replacing it with <strong>hybrid retrieval</strong> (dense + BM25 fused via weighted <strong>Reciprocal Rank Fusion</strong>) beat it with a smaller <em>k</em>, which also cut prompt size. Fusion weights were tuned with a benchmark sweep to a retrieval <strong>MRR of 0.912</strong>.</li>
+            <li>Cut query response time from <strong>5–8 s to 2–5 s</strong> by removing LangChain and moving embeddings to <strong>FastEmbed</strong> (ONNX, no PyTorch), which also shrank the dependency footprint.</li>
+            <li>Ingested <strong>DOCX</strong> instead of PDF to preserve section and subsection structure, then chunked with heading-path prefixes for cleaner, better-grounded retrieval.</li>
+            <li>Added live Basecamp lookups (WFH, leave, birthdays) by forwarding the user&rsquo;s JWT server-side so the token never reaches an LLM prompt.</li>
+            <li>Built a retrieval benchmark suite and an end-to-end RAG harness scored by an LLM judge (faithfulness, relevance, correctness), gated in CI at an 80% pass rate; replaced Langfuse with a custom <code>trace_id</code>-linked logging schema and a Jinja2 log viewer.</li>
 
-            <li><strong>basecamp-chatbot:</strong> built a production RAG chatbot that answers questions from documents in a Google Drive folder, served via FastAPI with a Groq-hosted LLM, LLM-based greeting/query intent classification, and per-user conversation history.</li>
-            <li>Using <strong>DOCX</strong> for ingestion to keep their section and subsection structure, giving cleaner, better-grounded chunks in ChromaDB.</li>
-            <li>Implemented <strong>hybrid retrieval</strong> — sparse (keyword) plus dense (embedding) search — with <strong>Reciprocal Rank Fusion (RRF)</strong> to produce the final ranking; kept the stack lightweight by replacing LangChain with <strong>FastEmbed</strong> for embeddings and managing the project with <strong>uv</strong>.</li>
-            <li>Replaced Langfuse with a custom logging schema covering application logs and LLM logs, plus a <strong>Jinja2</strong>-rendered, filterable log viewer served from an API endpoint as a lightweight web page.</li>
-            <li>Built a retrieval-testing suite and an end-to-end RAG test harness (ingestion → indexing → retrieval → generation) evaluated against a golden dataset.</li>
-
-            <li>Implementing high-performance Python microservices for model inference, embedding generation, and data processing.</li>
-            <li>Managing version control, CI/CD pipelines, and testing workflows using Git to ensure reliable and maintainable deployments.</li>
+            <li><strong>voyanti-risk-engine:</strong> architected a geospatial risk intelligence microservice for the voyanti.ai platform, aggregating live threat data from <strong>4 sources</strong> (USGS, GDACS, OpenWeather and an internal TravelRiskModule) into PostgreSQL + PostGIS and serving it through <strong>20+ REST endpoints</strong> with radius, country and free-text search.</li>
+            <li>Integrated the platform&rsquo;s existing AWS infrastructure in code — consuming events from SQS, publishing critical-risk alerts to SNS and streaming logs to Kinesis Firehose — and added circuit breakers, rate limiting and response caching so third-party API failures don&rsquo;t cascade.</li>
+            <li>Integrated Anthropic Claude (Haiku) to auto-generate natural-language risk summaries, and shipped through GitHub Actions CI/CD across dev, UAT and prod with SonarQube static analysis.</li>
           </ul>
         </div>
 
