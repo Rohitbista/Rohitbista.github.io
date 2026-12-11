@@ -1,605 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- umami to track -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="65e25fb1-e9ae-417a-a21f-a51adbbcd820"></script>
-  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5Q2FQPCG6C"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-5Q2FQPCG6C');
+    gtag('js', new Date()); gtag('config', 'G-5Q2FQPCG6C');
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rohit Bahadur Bista — AI Engineer</title>
+  <title>Rohit Bahadur Bista — Python Backend &amp; AI Engineer</title>
+  <meta name="description" content="Python backend and AI engineer building RAG systems, agents and FastAPI services. Software Engineer at Coding Mountain, Nepal." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <header class="top">
+    <a class="logo" href="#top">rohit.py</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">Background</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-  <!-- ============================================================
-       NAV — edit links and logo text
-  ============================================================ -->
-  <nav>
-    <div class="nav-inner">
-      <a href="#" class="nav-logo" style="text-decoration: none; color: inherit;">rohit()</a>
-      <ul class="nav-links">
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
+  <main id="top">
+    <section class="hero wrap">
+      <p class="status"><span class="dot"></span>Open to AI/ML and Python backend roles</p>
+      <h1>Rohit Bahadur Bista</h1>
+      <p class="lede">I build RAG systems, agents and the FastAPI services around them, and I measure them until they work. Software Engineer at Coding Mountain, Nepal.</p>
 
-  <!-- ============================================================
-       HERO — edit your name, tagline, badge, stats, and CTA links
-  ============================================================ -->
-  <section id="hero">
-    <div class="hero-grid"></div>
-    <div class="hero-glow"></div>
-    <div class="container hero-content">
-
-      <div class="hero-badge fade-up">
-        <span class="dot"></span>
-        Open to AI/ML and Python Backend Engineering roles
+      <div class="console" role="search">
+        <form id="ask" autocomplete="off">
+          <label for="q">Ask my portfolio. This runs a real hybrid search (BM25 + semantic, fused with RRF) in your browser.</label>
+          <div class="row">
+            <span class="prompt" aria-hidden="true">&gt;</span>
+            <input id="q" type="text" placeholder="e.g. how did you raise RAG accuracy?" maxlength="120" />
+            <button type="submit">Run query</button>
+          </div>
+        </form>
+        <div class="chips" id="chips"></div>
+        <div id="out" class="out" aria-live="polite"></div>
       </div>
 
-      <h1 class="hero-name fade-up delay-1">
-        Rohit Bahadur<br /><span class="accent">Bista</span>
-      </h1>
-
-      <p class="hero-tagline fade-up delay-2">
-        AI Engineer building production-grade LLM systems, RAG pipelines, and intelligent agents on solid Python backends — currently at Coding Mountain, Nepal.
+      <p class="links">
+        <a href="https://github.com/Rohitbista" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/rohit-bahadur-bista" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:bistarohit333@gmail.com">Email</a>
       </p>
+    </section>
 
-      <div class="hero-ctas fade-up delay-3">
-        <!-- ── Replace # with your actual GitHub & LinkedIn URLs ── -->
-        <a href="https://github.com/Rohitbista" target="_blank" class="btn btn-primary">
-          ↗ View GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/rohit-bahadur-bista" target="_blank" class="btn btn-outline">
-          LinkedIn Profile
-        </a>
-        <a href="mailto:bistarohit333@gmail.com" class="btn btn-outline">
-          ✉ Email Me
-        </a>
+    <section id="work" class="wrap"><h2>Work</h2><div id="log" class="log"></div></section>
+
+    <section id="projects" class="wrap">
+      <h2>Projects</h2>
+      <p class="hint">Each project is an endpoint. Open one for the response, or pick a skill below to see which ones use it.</p>
+      <div id="api" class="api"></div>
+    </section>
+
+    <section id="skills" class="wrap">
+      <h2>Skills</h2>
+      <p id="filter-note" class="hint" aria-live="polite">Tap a skill to filter the projects above.</p>
+      <div id="skillgrid" class="skillgrid"></div>
+    </section>
+
+    <section id="about" class="wrap">
+      <h2>Background</h2>
+      <div class="two">
+        <div id="edu"></div>
+        <ul id="ach" class="ach"></ul>
       </div>
+    </section>
 
-      <div class="hero-stats fade-up">
-        <!-- ── Edit these stat numbers and labels ── -->
-        <div>
-          <div class="stat-num">500+</div>
-          <div class="stat-label">LeetCode problems solved</div>
-        </div>
-        <div>
-          <div class="stat-num">8.14</div>
-          <div class="stat-label">CGPA (B.Tech CSE)</div>
-        </div>
-        <div>
-          <div class="stat-num">1+</div>
-          <div class="stat-label">IEEE paper published</div>
-        </div>
-        <div>
-          <div class="stat-num">3</div>
-          <div class="stat-label">Production systems shipped</div>
-        </div>
+    <section id="contact" class="wrap">
+      <h2>Contact</h2>
+      <p class="lede">Open to AI/ML projects, research collaboration, or a good conversation about LLMs.</p>
+      <div class="contacts">
+        <a class="ct" href="mailto:bistarohit333@gmail.com"><span class="lbl">Email</span><span class="val">bistarohit333@gmail.com</span></a>
+        <a class="ct" href="tel:+9779860609110"><span class="lbl">Phone</span><span class="val">+977 9860609110</span></a>
+        <a class="ct" href="https://github.com/Rohitbista" target="_blank" rel="noopener"><span class="lbl">GitHub</span><span class="val">@Rohitbista</span></a>
+        <a class="ct" href="https://www.linkedin.com/in/rohit-bahadur-bista" target="_blank" rel="noopener"><span class="lbl">LinkedIn</span><span class="val">rohit-bahadur-bista</span></a>
       </div>
+      <button type="button" id="copy" class="copy">Copy email address</button>
+    </section>
+  </main>
 
-    </div>
-  </section>
-
-  <!-- ============================================================
-       EXPERIENCE — add / remove / edit timeline-item blocks
-  ============================================================ -->
-  <section id="experience">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-eyebrow">// career</div>
-        <h2 class="section-title">Work <span class="accent">Experience</span></h2>
-      </div>
-
-      <div class="timeline">
-
-        <!-- ── Job 1 ── -->
-        <div class="timeline-item reveal">
-          <div class="timeline-meta">
-            <span class="timeline-period">Dec 2025 – Present</span>
-            <span class="timeline-company"><a href="https://codingmountain.com/" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--text-faint);transition:border-color var(--transition);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--text-faint)'">Coding Mountain</a></span>
-          </div>
-          <div class="timeline-role">Software Engineer I — AI Developer</div>
-          <ul class="timeline-bullets">
-            <li>Designed and shipped two FastAPI-based AI/backend systems to production — <strong>basecamp-chatbot</strong> (hybrid-retrieval RAG chatbot) and <strong>voyanti-risk-engine</strong> (geospatial risk intelligence).</li>
-
-            <li><strong>basecamp-chatbot:</strong> built a production RAG chatbot over company policy documents in Google Drive, served to the Basecamp web app, Slack and a voice (STT → RAG → TTS) endpoint, with an LLM router that classifies each message into 7 intents so greetings and live-data questions never trigger retrieval.</li>
-            <li>Raised answer accuracy from <strong>~70–80% to 95%+</strong>: dense-only search degraded as the document set grew, even with a larger <em>k</em>. Replacing it with <strong>hybrid retrieval</strong> (dense + BM25 fused via weighted <strong>Reciprocal Rank Fusion</strong>) beat it with a smaller <em>k</em>, which also cut prompt size. Fusion weights were tuned with a benchmark sweep to a retrieval <strong>MRR of 0.912</strong>.</li>
-            <li>Cut query response time from <strong>5–8 s to 2–5 s</strong> by removing LangChain and moving embeddings to <strong>FastEmbed</strong> (ONNX, no PyTorch), which also shrank the dependency footprint.</li>
-            <li>Ingested <strong>DOCX</strong> instead of PDF to preserve section and subsection structure, then chunked with heading-path prefixes for cleaner, better-grounded retrieval.</li>
-            <li>Added live Basecamp lookups (WFH, leave, birthdays) by forwarding the user&rsquo;s JWT server-side so the token never reaches an LLM prompt.</li>
-            <li>Built a retrieval benchmark suite and an end-to-end RAG harness scored by an LLM judge (faithfulness, relevance, correctness), gated in CI at an 80% pass rate; replaced Langfuse with a custom <code>trace_id</code>-linked logging schema and a Jinja2 log viewer.</li>
-
-            <li><strong>voyanti-risk-engine:</strong> architected a geospatial risk intelligence microservice for the voyanti.ai platform, aggregating live threat data from <strong>4 sources</strong> (USGS, GDACS, OpenWeather and an internal TravelRiskModule) into PostgreSQL + PostGIS and serving it through <strong>20+ REST endpoints</strong> with radius, country and free-text search.</li>
-            <li>Integrated the platform&rsquo;s existing AWS infrastructure in code — consuming events from SQS, publishing critical-risk alerts to SNS and streaming logs to Kinesis Firehose — and added circuit breakers, rate limiting and response caching so third-party API failures don&rsquo;t cascade.</li>
-            <li>Integrated Anthropic Claude (Haiku) to auto-generate natural-language risk summaries, and shipped through GitHub Actions CI/CD across dev, UAT and prod with SonarQube static analysis.</li>
-          </ul>
-        </div>
-
-        <!-- ── Job 2 ── -->
-        <div class="timeline-item reveal">
-          <div class="timeline-meta">
-            <span class="timeline-period">Sep 2025 – Nov 2025</span>
-            <span class="timeline-company"><a href="https://codingmountain.com/" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--text-faint);transition:border-color var(--transition);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--text-faint)'">Coding Mountain</a></span>
-          </div>
-          <div class="timeline-role">AI Trainee</div>
-          <ul class="timeline-bullets">
-            <li>Developed an AI-powered CV screening web tool leveraging LLMs and RAG to intelligently analyze and rank candidate resumes against job descriptions.</li>
-            <li>Utilized Python, Docker, and ChromaDB for scalable deployment and efficient vector-based retrieval (prototyped on Pinecone before standardising on ChromaDB).</li>
-          </ul>
-        </div>
-
-        <!-- ── Job 3 ── -->
-        <div class="timeline-item reveal">
-          <div class="timeline-meta">
-            <span class="timeline-period">Jul 2025 – Aug 2025</span>
-            <span class="timeline-company"><a href="https://codingmountain.com/" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--text-faint);transition:border-color var(--transition);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--text-faint)'">Coding Mountain</a></span>
-          </div>
-          <div class="timeline-role">AI Intern</div>
-          <ul class="timeline-bullets">
-            <li>Built a Retrieval-Augmented Generation (RAG) pipeline using vector databases and LangChain for semantic legal document search and context-aware Q&A.</li>
-            <li>Designed a pipeline to scrape, parse, and structure Nepal Kanun Patrika documents into SQLite; performed data cleaning and converted the database into vector embeddings for integration with the RAG system.</li>
-            <!-- ── Replace # with the actual Hugging Face demo link ── -->
-            <li>Deployed a working demo on Hugging Face Spaces: <a href="https://huggingface.co/spaces/rbbist/RAG_System_For_Nepali_Law_V2" target="_blank" style="color:var(--accent);">RAG System for Nepali Law V2</a>.</li>
-          </ul>
-        </div>
-
-        <!-- ── Job 4 ── -->
-        <div class="timeline-item reveal">
-          <div class="timeline-meta">
-            <span class="timeline-period">Jun 2023 – Aug 2023</span>
-            <span class="timeline-company"><a href="https://www.srmap.edu.in/" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--text-faint);transition:border-color var(--transition);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--text-faint)'">SRM University-AP</a></span>
-          </div>
-          <div class="timeline-role">Research Intern</div>
-          <ul class="timeline-bullets">
-            <li>Collaborated with a faculty member specializing in Deep Learning to research and develop solutions.</li>
-            <li>Implemented a tweet classification system to detect disaster-related tweets using BERT via TensorFlow and Hugging Face.</li>
-            <!-- ── Replace # with the actual IEEE paper link ── -->
-            <li>Published findings in a peer-reviewed IEEE conference paper — <a href="https://ieeexplore.ieee.org/abstract/document/10724689" target="_blank" style="color:var(--accent);">view paper ↗</a>.</li>
-          </ul>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       SKILLS — edit skill-card blocks; add/remove tags
-  ============================================================ -->
-  <section id="skills">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-eyebrow">// toolkit</div>
-        <h2 class="section-title">Skills &amp; <span class="accent">Technologies</span></h2>
-      </div>
-
-      <div class="skills-grid">
-
-        <div class="skill-card reveal">
-          <div class="skill-card-icon">🤖</div>
-          <div class="skill-card-title">AI &amp; LLM Systems</div>
-          <div class="skill-tags">
-            <span class="tag">Large Language Models</span>
-            <span class="tag">RAG</span>
-            <span class="tag">AI Agents</span>
-            <span class="tag">Prompt Engineering</span>
-            <span class="tag">Model Orchestration</span>
-            <span class="tag">RAG Evaluation (Golden Dataset)</span>
-          </div>
-        </div>
-
-        <div class="skill-card reveal">
-          <div class="skill-card-icon">🔍</div>
-          <div class="skill-card-title">Semantic Search &amp; Retrieval</div>
-          <div class="skill-tags">
-            <span class="tag">Embeddings</span>
-            <span class="tag">Vector Databases</span>
-            <span class="tag">Semantic Search</span>
-            <span class="tag">Hybrid Retrieval</span>
-            <span class="tag">Sparse + Dense Search</span>
-            <span class="tag">Reciprocal Rank Fusion</span>
-            <span class="tag">FastEmbed</span>
-            <span class="tag">FAISS</span>
-            <span class="tag">ChromaDB</span>
-            <span class="tag">Pinecone</span>
-          </div>
-        </div>
-
-        <div class="skill-card reveal">
-          <div class="skill-card-icon">🧠</div>
-          <div class="skill-card-title">Machine Learning &amp; NLP</div>
-          <div class="skill-tags">
-            <span class="tag">PyTorch</span>
-            <span class="tag">TensorFlow</span>
-            <span class="tag">scikit-learn</span>
-            <span class="tag">Hugging Face</span>
-            <span class="tag">LangChain</span>
-          </div>
-        </div>
-
-        <div class="skill-card reveal">
-          <div class="skill-card-icon">⚡</div>
-          <div class="skill-card-title">Deep Learning</div>
-          <div class="skill-tags">
-            <span class="tag">BERT</span>
-            <span class="tag">CNN</span>
-            <span class="tag">RNN</span>
-            <span class="tag">Attention Mechanisms</span>
-            <span class="tag">Mask R-CNN</span>
-            <span class="tag">MiDaS</span>
-          </div>
-        </div>
-
-        <div class="skill-card reveal">
-          <div class="skill-card-icon">🗄️</div>
-          <div class="skill-card-title">Databases &amp; Backend</div>
-          <div class="skill-tags">
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">PostGIS</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">SQLite</span>
-            <span class="tag">SQLAlchemy (async)</span>
-            <span class="tag">Alembic</span>
-            <span class="tag">FastAPI</span>
-            <span class="tag">REST APIs</span>
-            <span class="tag">Jinja2</span>
-            <span class="tag">Structured Logging</span>
-            <span class="tag">Pytest</span>
-          </div>
-        </div>
-
-        <div class="skill-card reveal">
-          <div class="skill-card-icon">☁️</div>
-          <div class="skill-card-title">Cloud &amp; Event Infrastructure</div>
-          <div class="skill-tags">
-            <span class="tag">AWS SQS</span>
-            <span class="tag">AWS SNS</span>
-            <span class="tag">Kinesis Firehose</span>
-            <span class="tag">Boto3 / aioboto3</span>
-            <span class="tag">Docker</span>
-            <span class="tag">GitHub Actions</span>
-            <span class="tag">SonarQube</span>
-          </div>
-        </div>
-
-        <div class="skill-card reveal">
-          <div class="skill-card-icon">🛠️</div>
-          <div class="skill-card-title">Tooling &amp; Languages</div>
-          <div class="skill-tags">
-            <span class="tag">Python</span>
-            <span class="tag">Java</span>
-            <span class="tag">C / C++</span>
-            <span class="tag">Docker</span>
-            <span class="tag">uv</span>
-            <span class="tag">Git &amp; CI/CD</span>
-            <span class="tag">Groq API</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       PROJECTS — edit project-card blocks; add/remove cards
-  ============================================================ -->
-  <section id="projects">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-eyebrow">// builds</div>
-        <h2 class="section-title">Featured <span class="accent">Projects</span></h2>
-      </div>
- 
-      <div class="projects-grid">
- 
-        <!-- Project 1 -->
-        <div class="project-card reveal">
-          <div class="project-num">01 / Microservices &amp; Cloud</div>
-          <div class="project-title">voyanti-risk-engine</div>
-          <div class="project-desc">
-            Production microservice for the voyanti.ai platform — aggregates geospatial risk intelligence from USGS, GDACS, OpenWeather, and an internal travel-risk module. Features async PostgreSQL + PostGIS, AWS SQS/SNS/Kinesis Firehose event infrastructure, and LLM-powered (Anthropic Claude) natural-language risk summaries exposed via 20+ REST endpoints.
-          </div>
-          <div class="project-tech">
-            <span class="tag">FastAPI</span>
-            <span class="tag">PostgreSQL + PostGIS</span>
-            <span class="tag">AWS SQS / SNS</span>
-            <span class="tag">Kinesis Firehose</span>
-            <span class="tag">Anthropic Claude</span>
-            <span class="tag">Docker</span>
-            <span class="tag">Alembic</span>
-            <span class="tag">Python</span>
-          </div>
-        </div>
- 
-        <!-- Project 2 -->
-        <div class="project-card reveal">
-          <div class="project-num">02 / Production RAG</div>
-          <div class="project-title">basecamp-chatbot</div>
-          <div class="project-desc">
-            Production RAG chatbot that answers questions from Google Drive documents. Ingests DOCX files to preserve section and subsection structure, retrieves with sparse + dense search fused via Reciprocal Rank Fusion, and generates answers with a Groq-hosted LLM and per-user history. Includes a custom Jinja2 log viewer for application and LLM logs, and retrieval plus end-to-end RAG tests against a golden dataset.
-          </div>
-          <div class="project-tech">
-            <span class="tag">FastAPI</span>
-            <span class="tag">ChromaDB</span>
-            <span class="tag">Hybrid Retrieval (RRF)</span>
-            <span class="tag">FastEmbed</span>
-            <span class="tag">Groq</span>
-            <span class="tag">Jinja2</span>
-            <span class="tag">uv</span>
-            <span class="tag">Python</span>
-            <span class="tag">Pytest</span>
-          </div>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="project-card reveal">
-          <div class="project-num">03 / Agentic AI &amp; Research</div>
-          <div class="project-title">Personal Web Research Agent (Lite)</div>
-          <div class="project-desc">
-            Multi-user web research assistant: a planner LLM proposes search queries, a tool-using researcher agent searches the web and reads pages, and a synthesizer writes a report with numbered inline citations, with follow-up Q&amp;A on finished reports. Rebuilt from my LangGraph/LangChain version without heavy frameworks so it fits a free-tier FastAPI Cloud deployment. Bring-your-own-key across Groq, OpenAI, Gemini and Anthropic with Fernet-encrypted keys, async background jobs with live progress and cancellation, argon2id + JWT auth, and Alembic migrations through GitHub Actions.
-          </div>
-          <div class="project-tech">
-            <span class="tag">FastAPI</span>
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">SQLAlchemy Async</span>
-            <span class="tag">Alembic</span>
-            <span class="tag">AI Agents</span>
-            <span class="tag">Tool Calling</span>
-            <span class="tag">Groq</span>
-            <span class="tag">OpenAI</span>
-            <span class="tag">Gemini</span>
-            <span class="tag">Anthropic Claude</span>
-            <span class="tag">httpx</span>
-            <span class="tag">BeautifulSoup</span>
-            <span class="tag">Argon2</span>
-            <span class="tag">JWT</span>
-            <span class="tag">Brevo</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">GitHub Actions</span>
-            <span class="tag">uv</span>
-            <span class="tag">Python</span>
-          </div>
-        </div>
- 
-        <!-- Project 4 -->
-        <div class="project-card reveal">
-          <div class="project-num">04 / Full-Stack &amp; Fintech</div>
-          <div class="project-title">Async Coin</div>
-          <div class="project-desc">
-            Full-stack crypto tracker. An async FastAPI backend syncs the top 1,000 coins from CoinGecko into PostgreSQL as append-only snapshots, building price history over time. Features JWT authentication with Brevo email verification and password reset, per-route rate limiting, and a personal watchlist with price alerts. Alembic migrations run through GitHub Actions; deployed on FastAPI Cloud with a Neon database and a vanilla JS frontend on GitHub Pages.
-          </div>
-          <div class="project-tech">
-            <span class="tag">FastAPI</span>
-            <span class="tag">PostgreSQL (Neon)</span>
-            <span class="tag">SQLAlchemy Async</span>
-            <span class="tag">Alembic</span>
-            <span class="tag">JWT</span>
-            <span class="tag">Brevo</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">GitHub Actions</span>
-            <span class="tag">uv</span>
-            <span class="tag">Python</span>
-          </div>
-        </div>
- 
-        <!-- Project 5 -->
-        <div class="project-card reveal">
-          <div class="project-num">05 / AI &amp; Legal Tech</div>
-          <div class="project-title">RAG System for Nepali Law</div>
-          <div class="project-desc">
-            Semantic legal document search and context-aware Q&A system built by scraping, parsing, and structuring Nepal Kanun Patrika documents into a vector database. Deployed as a live demo on Hugging Face Spaces.
-          </div>
-          <div class="project-tech">
-            <span class="tag">LangChain</span>
-            <span class="tag">ChromaDB</span>
-            <span class="tag">SQLite</span>
-            <span class="tag">Python</span>
-            <span class="tag">Hugging Face</span>
-          </div>
-        </div>
- 
-        <!-- Project 6 -->
-        <div class="project-card reveal">
-          <div class="project-num">06 / AI Tooling</div>
-          <div class="project-title">CV Screening Tool</div>
-          <div class="project-desc">
-            AI-powered resume screening web tool that uses LLMs and RAG to intelligently analyze and rank candidate resumes against job descriptions — automating a time-intensive HR workflow.
-          </div>
-          <div class="project-tech">
-            <span class="tag">LLM</span>
-            <span class="tag">RAG</span>
-            <span class="tag">ChromaDB</span>
-            <span class="tag">Docker</span>
-            <span class="tag">Python</span>
-          </div>
-        </div>
- 
-        <!-- Project 7 -->
-        <div class="project-card reveal">
-          <div class="project-num">07 / Computer Vision</div>
-          <div class="project-title">Fruits &amp; Vegetables Weight Estimator</div>
-          <div class="project-desc">
-            System to estimate volume and weight of fruits and vegetables from images using depth estimation, object segmentation, and classification. Volume-density mapping produces final weight output.
-          </div>
-          <div class="project-tech">
-            <span class="tag">MiDaS</span>
-            <span class="tag">Mask R-CNN</span>
-            <span class="tag">CNN</span>
-            <span class="tag">OpenCV</span>
-          </div>
-        </div>
- 
-        <!-- Project 8 -->
-        <div class="project-card reveal">
-          <div class="project-num">08 / Cybersecurity &amp; DL</div>
-          <div class="project-title">IoT Network Intrusion Detection</div>
-          <div class="project-desc">
-            Deep learning-based intrusion detection system for IoT networks. Applied SMOTE for class balancing, mRMR for feature selection, and a hybrid architecture using convolutional, recurrent, and attention layers.
-          </div>
-          <div class="project-tech">
-            <span class="tag">CNN</span>
-            <span class="tag">RNN</span>
-            <span class="tag">Attention</span>
-            <span class="tag">SMOTE</span>
-            <span class="tag">mRMR</span>
-          </div>
-        </div>
- 
-        <!-- Project 9 -->
-        <div class="project-card reveal">
-          <div class="project-num">09 / Research &amp; ML</div>
-          <div class="project-title">Disaster Tweet Classification</div>
-          <div class="project-desc">
-            NLP classification system to detect disaster-related tweets using BERT (TensorFlow + Hugging Face). Research published in a peer-reviewed IEEE conference paper.
-          </div>
-          <div class="project-tech">
-            <span class="tag">BERT</span>
-            <span class="tag">TensorFlow</span>
-            <span class="tag">Hugging Face</span>
-            <span class="tag">NLP</span>
-          </div>
-        </div>
- 
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       EDUCATION & ACHIEVEMENTS — edit edu-item blocks and achieve-item list
-  ============================================================ -->
-  <section id="education">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-eyebrow">// background</div>
-        <h2 class="section-title">Education &amp; <span class="accent">Achievements</span></h2>
-      </div>
-
-      <div class="edu-grid">
-
-        <!-- Education column -->
-        <div class="edu-card reveal">
-          <div class="edu-card-label">📚 Education</div>
-
-          <div class="edu-item">
-            <div class="edu-year">2021 – 2025</div>
-            <div class="edu-degree">B.Tech in Computer Science Engineering</div>
-            <div class="edu-school"><a href="https://www.srmap.edu.in/" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--text-faint);transition:border-color var(--transition);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--text-faint)'">SRM University-AP, Andhra Pradesh</a></div>
-            <span class="edu-score">CGPA: 8.14 / 10</span>
-          </div>
-
-          <div class="edu-item">
-            <div class="edu-year">2021</div>
-            <div class="edu-degree">Senior Secondary (GCE A Level)</div>
-            <div class="edu-school"><a href="https://www.lac.edu.np/" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--text-faint);transition:border-color var(--transition);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--text-faint)'">Little Angels' GCE A Level College</a></div>
-            <span class="edu-score">80%</span>
-          </div>
-
-          <div class="edu-item">
-            <div class="edu-year">2018</div>
-            <div class="edu-degree">Secondary (SEE)</div>
-            <div class="edu-school"><a href="https://www.las.edu.np/" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--text-faint);transition:border-color var(--transition);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--text-faint)'">Little Angels' School</a></div>
-            <span class="edu-score">88%</span>
-          </div>
-        </div>
-
-        <!-- Achievements column -->
-        <div class="edu-card reveal">
-          <div class="edu-card-label">🏆 Achievements</div>
-
-          <!-- ── Add / remove achieve-item blocks below ── -->
-          <div class="achieve-item">
-            <span class="icon">▸</span>
-            <span>Solved <strong>500+</strong> problems on LeetCode and <strong>200+</strong> on GeeksforGeeks.</span>
-          </div>
-          <div class="achieve-item">
-            <span class="icon">▸</span>
-            <span>Completed <strong>Prompt Engineering Fundamentals</strong> certification.</span>
-          </div>
-          <div class="achieve-item">
-            <span class="icon">▸</span>
-            <!-- ── Replace # with IEEE paper link ── -->
-            <span>Published peer-reviewed research on NLP disaster-tweet classification in an <a href="https://ieeexplore.ieee.org/abstract/document/10724689" target="_blank" style="color:var(--accent);">IEEE conference ↗</a>.</span>
-          </div>
-          <div class="achieve-item">
-            <span class="icon">▸</span>
-            <!-- ── Replace # with HF demo link ── -->
-            <span>Deployed a live <a href="https://huggingface.co/spaces/rbbist/RAG_System_For_Nepali_Law_V2" target="_blank" style="color:var(--accent);">RAG system for Nepali law</a> on Hugging Face Spaces.</span>
-          </div>
-          <div class="achieve-item">
-            <span class="icon">▸</span>
-            <!-- ── Replace # with HF demo link ── -->
-            <span>Deployed a live <a href="https://rohitbista.github.io/AsyncCoin/#/login" target="_blank" style="color:var(--accent);">AsyncCoin</a> project using <a href="https://fastapi.tiangolo.com/" target="_blank" style="color:var(--accent);">FastAPI</a> to deploy backend, <a href="https://neon.tech/" target="_blank" style="color:var(--accent);">Neon</a> to host the database and <a href="https://pages.github.com/" target="_blank" style="color:var(--accent);">GitHub Pages</a> to deploy the frontend.</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       CONTACT — edit email, GitHub, LinkedIn, phone
-  ============================================================ -->
-  <section id="contact">
-    <div class="container">
-      <div class="contact-card reveal">
-        <h2 class="contact-title">Let's <span style="color:var(--accent)">connect</span></h2>
-        <p class="contact-sub">
-          I'm always open to interesting AI/ML projects, research collaborations, or just a good conversation about LLMs.
-        </p>
-        <div class="contact-links">
-          <a href="mailto:bistarohit333@gmail.com" class="contact-link">✉ bistarohit333@gmail.com</a>
-          <!-- ── Replace # with your GitHub URL ── -->
-          <a href="https://github.com/Rohitbista" target="_blank" class="contact-link">⌥ GitHub</a>
-          <!-- ── Replace # with your LinkedIn URL ── -->
-          <a href="https://www.linkedin.com/in/rohit-bahadur-bista" target="_blank" class="contact-link">in LinkedIn</a>
-          <a href="tel:+9779860609110" class="contact-link">📞 +977 9860609110</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container">
-      © 2025 Rohit Bahadur Bista — Built with HTML, CSS &amp; JS · Hosted on GitHub Pages
-    </div>
-  </footer>
-
-  <!-- ============================================================
-       SCROLL REVEAL SCRIPT — no need to edit this
-  ============================================================ -->
-  <script>
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            // stagger children if multiple visible at once
-            const siblings = Array.from(
-              entry.target.parentElement.querySelectorAll('.reveal:not(.visible)')
-            );
-            const idx = siblings.indexOf(entry.target);
-            setTimeout(() => {
-              entry.target.classList.add('visible');
-            }, idx * 80);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-  </script>
-
+  <footer class="wrap">© 2026 Rohit Bahadur Bista. Plain HTML, CSS and JS on GitHub Pages.</footer>
+  <script src="script.js"></script>
 </body>
 </html>
