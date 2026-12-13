@@ -1,0 +1,241 @@
+{
+  "meta": {
+    "title": "Rohit Bahadur Bista — AI Engineer"
+  },
+
+  "nav": {
+    "logo": "rohit()",
+    "links": [
+      { "label": "Experience", "href": "#experience" },
+      { "label": "Skills",     "href": "#skills" },
+      { "label": "Projects",   "href": "#projects" },
+      { "label": "Education",  "href": "#education" },
+      { "label": "Contact",    "href": "#contact" }
+    ]
+  },
+
+  "hero": {
+    "badge": "Open to AI/ML and Python Backend Engineering roles",
+    "name": { "line1": "Rohit Bahadur", "accent": "Bista" },
+    "tagline": "AI Engineer building production-grade LLM systems, RAG pipelines, and intelligent agents on solid Python backends — currently at Coding Mountain, Nepal.",
+    "ctas": [
+      { "label": "↗ View GitHub",      "url": "https://github.com/Rohitbista",                        "style": "primary" },
+      { "label": "LinkedIn Profile",   "url": "https://www.linkedin.com/in/rohit-bahadur-bista",      "style": "outline" },
+      { "label": "✉ Email Me",         "url": "mailto:bistarohit333@gmail.com",                       "style": "outline" }
+    ],
+    "stats": [
+      { "value": "500+", "label": "LeetCode problems solved" },
+      { "value": "8.14", "label": "CGPA (B.Tech CSE)" },
+      { "value": "1+",   "label": "IEEE paper published" },
+      { "value": "3",    "label": "Production systems shipped" }
+    ]
+  },
+
+  "experience": {
+    "eyebrow": "// career",
+    "title": "Work",
+    "accent": "Experience",
+    "items": [
+      {
+        "period": "Dec 2025 – Present",
+        "company": { "name": "Coding Mountain", "url": "https://codingmountain.com/" },
+        "role": "Software Engineer I — AI Developer",
+        "bullets": [
+          "Designed and shipped two FastAPI-based AI/backend systems to production — **basecamp-chatbot** (hybrid-retrieval RAG chatbot) and **voyanti-risk-engine** (geospatial risk intelligence).",
+          "**basecamp-chatbot:** built a production RAG chatbot over company policy documents in Google Drive, served to the Basecamp web app, Slack and a voice (STT → RAG → TTS) endpoint, with an LLM router that classifies each message into 7 intents so greetings and live-data questions never trigger retrieval.",
+          "Raised answer accuracy from **~70–80% to 95%+**: dense-only search degraded as the document set grew, even with a larger *k*. Replacing it with **hybrid retrieval** (dense + BM25 fused via weighted **Reciprocal Rank Fusion**) beat it with a smaller *k*, which also cut prompt size. Fusion weights were tuned with a benchmark sweep to a retrieval **MRR of 0.912**.",
+          "Cut query response time from **5–8 s to 2–5 s** by removing LangChain and moving embeddings to **FastEmbed** (ONNX, no PyTorch), which also shrank the dependency footprint.",
+          "Ingested **DOCX** instead of PDF to preserve section and subsection structure, then chunked with heading-path prefixes for cleaner, better-grounded retrieval.",
+          "Added live Basecamp lookups (WFH, leave, birthdays) by forwarding the user’s JWT server-side so the token never reaches an LLM prompt.",
+          "Built a retrieval benchmark suite and an end-to-end RAG harness scored by an LLM judge (faithfulness, relevance, correctness), gated in CI at an 80% pass rate; replaced Langfuse with a custom `trace_id`-linked logging schema and a Jinja2 log viewer.",
+          "**voyanti-risk-engine:** architected a geospatial risk intelligence microservice for the voyanti.ai platform, aggregating live threat data from **4 sources** (USGS, GDACS, OpenWeather and an internal TravelRiskModule) into PostgreSQL + PostGIS and serving it through **20+ REST endpoints** with radius, country and free-text search.",
+          "Integrated the platform’s existing AWS infrastructure in code — consuming events from SQS, publishing critical-risk alerts to SNS and streaming logs to Kinesis Firehose — and added circuit breakers, rate limiting and response caching so third-party API failures don’t cascade.",
+          "Integrated Anthropic Claude (Haiku) to auto-generate natural-language risk summaries, and shipped through GitHub Actions CI/CD across dev, UAT and prod with SonarQube static analysis."
+        ]
+      },
+      {
+        "period": "Sep 2025 – Nov 2025",
+        "company": { "name": "Coding Mountain", "url": "https://codingmountain.com/" },
+        "role": "AI Trainee",
+        "bullets": [
+          "Developed an AI-powered CV screening web tool leveraging LLMs and RAG to intelligently analyze and rank candidate resumes against job descriptions.",
+          "Utilized Python, Docker, and ChromaDB for scalable deployment and efficient vector-based retrieval (prototyped on Pinecone before standardising on ChromaDB)."
+        ]
+      },
+      {
+        "period": "Jul 2025 – Aug 2025",
+        "company": { "name": "Coding Mountain", "url": "https://codingmountain.com/" },
+        "role": "AI Intern",
+        "bullets": [
+          "Built a Retrieval-Augmented Generation (RAG) pipeline using vector databases and LangChain for semantic legal document search and context-aware Q&A.",
+          "Designed a pipeline to scrape, parse, and structure Nepal Kanun Patrika documents into SQLite; performed data cleaning and converted the database into vector embeddings for integration with the RAG system.",
+          "Deployed a working demo on Hugging Face Spaces: [RAG System for Nepali Law V2](https://huggingface.co/spaces/rbbist/RAG_System_For_Nepali_Law_V2)."
+        ]
+      },
+      {
+        "period": "Jun 2023 – Aug 2023",
+        "company": { "name": "SRM University-AP", "url": "https://www.srmap.edu.in/" },
+        "role": "Research Intern",
+        "bullets": [
+          "Collaborated with a faculty member specializing in Deep Learning to research and develop solutions.",
+          "Implemented a tweet classification system to detect disaster-related tweets using BERT via TensorFlow and Hugging Face.",
+          "Published findings in a peer-reviewed IEEE conference paper — [view paper ↗](https://ieeexplore.ieee.org/abstract/document/10724689)."
+        ]
+      }
+    ]
+  },
+
+  "skills": {
+    "eyebrow": "// toolkit",
+    "title": "Skills &",
+    "accent": "Technologies",
+    "items": [
+      {
+        "icon": "🤖",
+        "title": "AI & LLM Systems",
+        "tags": ["Large Language Models", "RAG", "AI Agents", "Prompt Engineering", "Model Orchestration", "RAG Evaluation (Golden Dataset)"]
+      },
+      {
+        "icon": "🔍",
+        "title": "Semantic Search & Retrieval",
+        "tags": ["Embeddings", "Vector Databases", "Semantic Search", "Hybrid Retrieval", "Sparse + Dense Search", "Reciprocal Rank Fusion", "FastEmbed", "FAISS", "ChromaDB", "Pinecone"]
+      },
+      {
+        "icon": "🧠",
+        "title": "Machine Learning & NLP",
+        "tags": ["PyTorch", "TensorFlow", "scikit-learn", "Hugging Face", "LangChain"]
+      },
+      {
+        "icon": "⚡",
+        "title": "Deep Learning",
+        "tags": ["BERT", "CNN", "RNN", "Attention Mechanisms", "Mask R-CNN", "MiDaS"]
+      },
+      {
+        "icon": "🗄️",
+        "title": "Databases & Backend",
+        "tags": ["PostgreSQL", "PostGIS", "MySQL", "SQLite", "SQLAlchemy (async)", "Alembic", "FastAPI", "REST APIs", "Jinja2", "Structured Logging", "Pytest"]
+      },
+      {
+        "icon": "☁️",
+        "title": "Cloud & Event Infrastructure",
+        "tags": ["AWS SQS", "AWS SNS", "Kinesis Firehose", "Boto3 / aioboto3", "Docker", "GitHub Actions", "SonarQube"]
+      },
+      {
+        "icon": "🛠️",
+        "title": "Tooling & Languages",
+        "tags": ["Python", "Java", "C / C++", "Docker", "uv", "Git & CI/CD", "Groq API"]
+      }
+    ]
+  },
+
+  "projects": {
+    "eyebrow": "// builds",
+    "title": "Featured",
+    "accent": "Projects",
+    "items": [
+      {
+        "category": "Microservices & Cloud",
+        "title": "voyanti-risk-engine",
+        "description": "Production microservice for the voyanti.ai platform — aggregates geospatial risk intelligence from USGS, GDACS, OpenWeather, and an internal travel-risk module. Features async PostgreSQL + PostGIS, AWS SQS/SNS/Kinesis Firehose event infrastructure, and LLM-powered (Anthropic Claude) natural-language risk summaries exposed via 20+ REST endpoints.",
+        "tech": ["FastAPI", "PostgreSQL + PostGIS", "AWS SQS / SNS", "Kinesis Firehose", "Anthropic Claude", "Docker", "Alembic", "Python"]
+      },
+      {
+        "category": "Production RAG",
+        "title": "basecamp-chatbot",
+        "description": "Production RAG chatbot that answers questions from Google Drive documents. Ingests DOCX files to preserve section and subsection structure, retrieves with sparse + dense search fused via Reciprocal Rank Fusion, and generates answers with a Groq-hosted LLM and per-user history. Includes a custom Jinja2 log viewer for application and LLM logs, and retrieval plus end-to-end RAG tests against a golden dataset.",
+        "tech": ["FastAPI", "ChromaDB", "Hybrid Retrieval (RRF)", "FastEmbed", "Groq", "Jinja2", "uv", "Python", "Pytest"]
+      },
+      {
+        "category": "Agentic AI & Research",
+        "title": "Personal Web Research Agent (Lite)",
+        "description": "Multi-user web research assistant: a planner LLM proposes search queries, a tool-using researcher agent searches the web and reads pages, and a synthesizer writes a report with numbered inline citations, with follow-up Q&A on finished reports. Rebuilt from my LangGraph/LangChain version without heavy frameworks so it fits a free-tier FastAPI Cloud deployment. Bring-your-own-key across Groq, OpenAI, Gemini and Anthropic with Fernet-encrypted keys, async background jobs with live progress and cancellation, argon2id + JWT auth, and Alembic migrations through GitHub Actions.",
+        "tech": ["FastAPI", "PostgreSQL", "SQLAlchemy Async", "Alembic", "AI Agents", "Tool Calling", "Groq", "OpenAI", "Gemini", "Anthropic Claude", "httpx", "BeautifulSoup", "Argon2", "JWT", "Brevo", "JavaScript", "GitHub Actions", "uv", "Python"]
+      },
+      {
+        "category": "Full-Stack & Fintech",
+        "title": "Async Coin",
+        "description": "Full-stack crypto tracker. An async FastAPI backend syncs the top 1,000 coins from CoinGecko into PostgreSQL as append-only snapshots, building price history over time. Features JWT authentication with Brevo email verification and password reset, per-route rate limiting, and a personal watchlist with price alerts. Alembic migrations run through GitHub Actions; deployed on FastAPI Cloud with a Neon database and a vanilla JS frontend on GitHub Pages.",
+        "tech": ["FastAPI", "PostgreSQL (Neon)", "SQLAlchemy Async", "Alembic", "JWT", "Brevo", "JavaScript", "GitHub Actions", "uv", "Python"]
+      },
+      {
+        "category": "AI & Legal Tech",
+        "title": "RAG System for Nepali Law",
+        "description": "Semantic legal document search and context-aware Q&A system built by scraping, parsing, and structuring Nepal Kanun Patrika documents into a vector database. Deployed as a live demo on Hugging Face Spaces.",
+        "tech": ["LangChain", "ChromaDB", "SQLite", "Python", "Hugging Face"]
+      },
+      {
+        "category": "AI Tooling",
+        "title": "CV Screening Tool",
+        "description": "AI-powered resume screening web tool that uses LLMs and RAG to intelligently analyze and rank candidate resumes against job descriptions — automating a time-intensive HR workflow.",
+        "tech": ["LLM", "RAG", "ChromaDB", "Docker", "Python"]
+      },
+      {
+        "category": "Computer Vision",
+        "title": "Fruits & Vegetables Weight Estimator",
+        "description": "System to estimate volume and weight of fruits and vegetables from images using depth estimation, object segmentation, and classification. Volume-density mapping produces final weight output.",
+        "tech": ["MiDaS", "Mask R-CNN", "CNN", "OpenCV"]
+      },
+      {
+        "category": "Cybersecurity & DL",
+        "title": "IoT Network Intrusion Detection",
+        "description": "Deep learning-based intrusion detection system for IoT networks. Applied SMOTE for class balancing, mRMR for feature selection, and a hybrid architecture using convolutional, recurrent, and attention layers.",
+        "tech": ["CNN", "RNN", "Attention", "SMOTE", "mRMR"]
+      },
+      {
+        "category": "Research & ML",
+        "title": "Disaster Tweet Classification",
+        "description": "NLP classification system to detect disaster-related tweets using BERT (TensorFlow + Hugging Face). Research published in a peer-reviewed IEEE conference paper.",
+        "tech": ["BERT", "TensorFlow", "Hugging Face", "NLP"]
+      }
+    ]
+  },
+
+  "education": {
+    "eyebrow": "// background",
+    "title": "Education &",
+    "accent": "Achievements",
+    "educationLabel": "📚 Education",
+    "items": [
+      {
+        "year": "2021 – 2025",
+        "degree": "B.Tech in Computer Science Engineering",
+        "school": { "name": "SRM University-AP, Andhra Pradesh", "url": "https://www.srmap.edu.in/" },
+        "score": "CGPA: 8.14 / 10"
+      },
+      {
+        "year": "2021",
+        "degree": "Senior Secondary (GCE A Level)",
+        "school": { "name": "Little Angels' GCE A Level College", "url": "https://www.lac.edu.np/" },
+        "score": "80%"
+      },
+      {
+        "year": "2018",
+        "degree": "Secondary (SEE)",
+        "school": { "name": "Little Angels' School", "url": "https://www.las.edu.np/" },
+        "score": "88%"
+      }
+    ],
+    "achievementsLabel": "🏆 Achievements",
+    "achievements": [
+      "Solved **500+** problems on LeetCode and **200+** on GeeksforGeeks.",
+      "Completed **Prompt Engineering Fundamentals** certification.",
+      "Published peer-reviewed research on NLP disaster-tweet classification in an [IEEE conference ↗](https://ieeexplore.ieee.org/abstract/document/10724689).",
+      "Deployed a live [RAG system for Nepali law](https://huggingface.co/spaces/rbbist/RAG_System_For_Nepali_Law_V2) on Hugging Face Spaces.",
+      "Deployed a live [AsyncCoin](https://rohitbista.github.io/AsyncCoin/#/login) project using [FastAPI](https://fastapi.tiangolo.com/) to deploy backend, [Neon](https://neon.tech/) to host the database and [GitHub Pages](https://pages.github.com/) to deploy the frontend."
+    ]
+  },
+
+  "contact": {
+    "title": "Let's",
+    "accent": "connect",
+    "subtitle": "I'm always open to interesting AI/ML projects, research collaborations, or just a good conversation about LLMs.",
+    "links": [
+      { "label": "✉ bistarohit333@gmail.com", "url": "mailto:bistarohit333@gmail.com" },
+      { "label": "⌥ GitHub",                  "url": "https://github.com/Rohitbista" },
+      { "label": "in LinkedIn",               "url": "https://www.linkedin.com/in/rohit-bahadur-bista" },
+      { "label": "📞 +977 9860609110",        "url": "tel:+9779860609110" }
+    ]
+  },
+
+  "footer": "© 2025 Rohit Bahadur Bista — Built with HTML, CSS & JS · Hosted on GitHub Pages"
+}
