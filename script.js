@@ -77,7 +77,6 @@
       .join('');
     return `
   <section id="hero">
-    <div class="hero-grid"></div>
     <div class="hero-glow"></div>
     <div class="container hero-content">
       <div class="hero-badge fade-up"><span class="dot"></span>${esc(h.badge)}</div>
@@ -130,19 +129,30 @@
 
   function renderProjects(s) {
     if (!s) return '';
-    const cards = list(s.items)
+    const rows = list(s.items)
       .map((p, i) => `
-        <div class="project-card reveal">
-          <div class="project-num">${pad2(i + 1)} / ${esc(p.category)}</div>
-          <div class="project-title">${esc(p.title)}</div>
-          <div class="project-desc">${md(p.description)}</div>
-          <div class="project-tech">${tags(p.tech)}</div>
+        <div class="project reveal" id="project-${i}">
+          <button class="project-head" aria-expanded="false" aria-controls="project-body-${i}">
+            <span class="project-num">${pad2(i + 1)}</span>
+            <span class="project-main">
+              <span class="project-title">${esc(p.title)}</span>
+              <span class="project-cat">${esc(p.category)}</span>
+            </span>
+            <span class="project-preview">${tags(list(p.tech).slice(0, 3))}</span>
+            <span class="project-chevron" aria-hidden="true">+</span>
+          </button>
+          <div class="project-body" id="project-body-${i}">
+            <div class="project-body-inner"><div class="project-content">
+              <p class="project-desc">${md(p.description)}</p>
+              <div class="project-tech">${tags(p.tech)}</div>
+            </div></div>
+          </div>
         </div>`)
       .join('');
     return `
   <section id="projects">
     <div class="container">${sectionHeader(s)}
-      <div class="projects-grid">${cards}</div>
+      <div class="projects-list">${rows}</div>
     </div>
   </section>`;
   }
@@ -218,6 +228,105 @@
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
   }
 
+  /* ── Expand / collapse projects ──────────────────────── */
+  function initProjectToggle(app) {
+    app.addEventListener('click', (e) => {
+      const head = e.target.closest('.project-head');
+      if (!head) return;
+      const open = head.parentElement.classList.toggle('open');
+      head.setAttribute('aria-expanded', open);
+    });
+  }
+
+  /* ── Hero background: a drifting knowledge graph ─────────
+     Nodes = concepts, edges = relations, travelling dots = data
+     being retrieved. The cursor acts as the "query" node.      */
+  function initHeroBg() {
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+    const cv = document.createElement('canvas');
+    cv.className = 'hero-canvas';
+    cv.setAttribute('aria-hidden', 'true');
+    hero.prepend(cv);
+    const ctx = cv.getContext && cv.getContext('2d');
+    if (!ctx) return;
+
+    const SKY = '56,189,248', INDIGO = '129,140,248', LINK = 130, REACH = 180;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w, h, nodes = [], pulses = [], visible = true, tick = 0;
+    const mouse = { x: -999, y: -999 };
+
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = hero.clientWidth; h = hero.clientHeight;
+      cv.width = w * dpr; cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(Math.round((w * h) / 13000), 95);
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.28, vy: (Math.random() - 0.5) * 0.28,
+        r: 1 + Math.random() * 1.7, c: Math.random() < 0.25 ? INDIGO : SKY,
+      }));
+      if (reduce) frame();
+    }
+
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      tick++;
+      for (const n of nodes) {
+        if (!reduce) { n.x += n.vx; n.y += n.vy; }
+        if (n.x < 0 || n.x > w) n.vx *= -1;
+        if (n.y < 0 || n.y > h) n.vy *= -1;
+      }
+      ctx.lineWidth = 1;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < LINK) {
+            ctx.strokeStyle = `rgba(${SKY},${(1 - d / LINK) * 0.3})`;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+        a.glow = dm < REACH ? 1 - dm / REACH : 0;
+        if (a.glow) {
+          ctx.strokeStyle = `rgba(${INDIGO},${a.glow * 0.7})`;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+      }
+      // occasionally send a pulse along an edge
+      if (!reduce && tick % 35 === 0 && pulses.length < 7) {
+        const a = nodes[Math.floor(Math.random() * nodes.length)];
+        const b = nodes.find((n) => n !== a && Math.hypot(a.x - n.x, a.y - n.y) < LINK);
+        if (a && b) pulses.push({ a, b, t: 0 });
+      }
+      pulses = pulses.filter((p) => (p.t += 0.018) < 1);
+      for (const p of pulses) {
+        const x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
+        ctx.fillStyle = `rgba(${SKY},.95)`;
+        ctx.shadowColor = `rgb(${SKY})`; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 7); ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+      for (const n of nodes) {
+        ctx.fillStyle = `rgba(${n.c},${0.55 + n.glow * 0.45})`;
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r + n.glow * 2, 0, 7); ctx.fill();
+      }
+    }
+
+    function loop() { if (visible) frame(); requestAnimationFrame(loop); }
+    hero.addEventListener('mousemove', (e) => {
+      const r = hero.getBoundingClientRect();
+      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    });
+    hero.addEventListener('mouseleave', () => { mouse.x = mouse.y = -999; });
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(hero);
+    addEventListener('resize', resize);
+    resize();
+    if (!reduce) loop();
+  }
+
   /* ── Boot ────────────────────────────────────────────── */
   async function init() {
     const app = document.getElementById('app');
@@ -239,6 +348,11 @@
         renderFooter(data.footer);
 
       initReveal();
+      initProjectToggle(app);
+      if (data.features?.heroBackground !== false) initHeroBg();
+      if (data.features?.projectSearch && window.initProjectSearch) {
+        window.initProjectSearch(data.projects);
+      }
 
       // The page didn't exist yet when the browser tried to jump to #section
       if (location.hash.length > 1) {

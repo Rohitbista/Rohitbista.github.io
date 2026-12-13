@@ -1,4 +1,9 @@
 {
+  "features": {
+    "heroBackground": true,
+    "projectSearch": true
+  },
+
   "meta": {
     "title": "Rohit Bahadur Bista — AI Engineer"
   },
