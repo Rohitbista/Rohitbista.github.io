@@ -104,3 +104,5 @@ footer.wrap{margin-top:48px;padding-top:24px;padding-bottom:40px;border-top:1px 
 
 @media(max-width:700px){.top nav{display:none}.two{grid-template-columns:1fr}.out .st{grid-template-columns:1fr;gap:4px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.out mark{background:rgba(255,212,59,.22);color:inherit;border-radius:3px;padding:0 2px}

@@ -86,8 +86,10 @@ D.ach.forEach((a) => C.push({ src: 'achievements', html: a }));
 D.edu.forEach((e) => C.push({ src: 'education', html: e.slice(1).join(', ') }));
 C.forEach((c) => (c.text = plain(c.html)));
 
-const STOP = new Set('a an the of to in on for and or is are was were do did does you your how what which who with at by it this that i me my have has can'.split(' '));
-const tok = (s) => (s.toLowerCase().match(/[a-z0-9+#]+/g) || []).filter((w) => !STOP.has(w));
+const STOP = new Set('a an the of to in on for and or is are was were do did does you your how what which who with at by it this that i me my have has can many much project using use used had built about any'.split(' '));
+const tok = (s) => (s.toLowerCase().match(/[a-z0-9+#]+/g) || []).filter((w) => !STOP.has(w)).map((w) => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w)).filter((w) => !STOP.has(w));
+const AL = { embedding: 'fastembed vector chromadb faiss pinecone', aws: 'sqs sns kinesis', llm: 'groq claude anthropic gemini', database: 'postgresql postgis sqlite chromadb', ml: 'pytorch tensorflow bert cnn', agent: 'tool planner' };
+const exp = (q) => q + ' ' + tok(q).map((t) => AL[t] || '').join(' ');
 const tri = (s) => { s = ' ' + s.toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' '; const m = {}; for (let i = 0; i < s.length - 2; i++) m[s.slice(i, i + 3)] = (m[s.slice(i, i + 3)] || 0) + 1; return m; };
 
 const docs = C.map((c) => tok(c.text));
@@ -113,30 +115,35 @@ function semantic(q) {
 const ranks = (sc) => { const r = {}; sc.map((s, i) => [s, i]).filter((x) => x[0] > 0).sort((a, b) => b[0] - a[0]).forEach((x, k) => (r[x[1]] = k + 1)); return r; };
 
 function search(q) {
-  const rb = ranks(bm25(q)), rs = ranks(semantic(q)), K = 60, W = { s: .5, b: .5 };
+  const qx = exp(q), rb = ranks(bm25(qx)), rs = ranks(semantic(qx)), K = 60, W = { s: .5, b: .5 };
   return C.map((c, i) => ({ i, rb: rb[i], rs: rs[i], score: (rs[i] ? W.s / (K + rs[i]) : 0) + (rb[i] ? W.b / (K + rb[i]) : 0) }))
     .filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 4);
 }
 
 const out = $('#out'); let timers = [];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hl = (html, q) => { const w = tok(q).filter((t) => t.length > 2).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')); if (!w.length) return html; const re = new RegExp('(' + w.join('|') + ')', 'gi'); return html.split(/(<[^>]+>)/).map((p) => (p[0] === '<' ? p : p.replace(re, '<mark>$1</mark>'))).join(''); };
 const stage = (k, v) => `<div class="st"><span class="k">${k}</span><div class="v">${v}</div></div>`;
 
 function run(q) {
   q = q.trim(); if (!q) return;
   timers.forEach(clearTimeout); timers = []; out.innerHTML = '';
-  const intent = /^(hi|hello|hey|namaste|yo)\b/i.test(q) ? 'greeting' : /\b(contact|email|phone|reach|hire|linkedin|github)\b/i.test(q) ? 'contact' : 'knowledge';
-  const steps = [stage('route', `intent: <b>${intent}</b> ${intent === 'knowledge' ? '→ retrieval' : '→ retrieval skipped'}`)];
-  if (intent === 'greeting') steps.push(stage('answer', '<div class="ans">Hi! Ask about a project, a tool, or a number, like “MRR” or “AWS”.</div>'));
-  else if (intent === 'contact') steps.push(stage('answer', '<div class="ans">Email <a href="mailto:bistarohit333@gmail.com">bistarohit333@gmail.com</a>, or find me on <a href="https://www.linkedin.com/in/rohit-bahadur-bista">LinkedIn</a>.</div>'));
-  else {
+  const intent = /^(hi|hello|hey|namaste|yo)\b/i.test(q) ? 'greeting' : /\b(contact|email|phone|reach|hire|linkedin|github)\b/i.test(q) ? 'contact' : /\bhow many\b/i.test(q) ? 'count' : 'knowledge';
+  const steps = [stage('route', `intent: <b>${intent}</b> ${intent === 'knowledge' ? '→ retrieval' : intent === 'count' ? '→ count matching projects' : '→ retrieval skipped'}`)];
+  if (intent === 'greeting') steps.push(stage('reply', '<div class="ans">Hi! Ask about a project, a tool, or a number, like “MRR” or “AWS”.</div>'));
+  else if (intent === 'contact') steps.push(stage('reply', '<div class="ans">Email <a href="mailto:bistarohit333@gmail.com">bistarohit333@gmail.com</a>, or find me on <a href="https://www.linkedin.com/in/rohit-bahadur-bista">LinkedIn</a>.</div>'));
+  else if (intent === 'count') {
+    const terms = tok(exp(q)), base = tok(q).join(', ') || 'anything';
+    const m = D.projects.filter((p) => { const w = new Set(tok(p.tags.join(' ') + ' ' + p.desc)); return !terms.length || terms.some((t) => w.has(t)); });
+    steps.push(stage('count', `<div class="ans"><b>${m.length} of ${D.projects.length}</b> projects mention ${esc(base)} or closely related tools: ${m.map((p) => esc(p.path)).join(', ') || 'none'}.</div><div class="src">Counted directly from my project list. No LLM, nothing generated.</div>`));
+  } else {
     const hits = search(q);
     if (!hits.length) steps.push(stage('result', '<span class="muted">No chunk matched. Try a tool, project or number.</span>'));
     else {
       const top = hits[0].score;
-      steps.push(stage('bm25 + dense', `<span class="muted">${C.length} chunks scored by keyword (BM25) and by character n-gram similarity, a lightweight stand-in for embeddings.</span>`));
-      steps.push(stage('fuse (RRF)', hits.map((h, n) => `<div class="hit"><span class="nm">[${n + 1}] ${esc(C[h.i].src)}</span><span>dense #${h.rs || '–'} · bm25 #${h.rb || '–'}<span class="bar" style="width:${Math.round(h.score / top * 60)}px"></span></span></div>`).join('')));
-      steps.push(stage('answer', `<div class="ans">${C[hits[0].i].html}</div><div class="src">sources: ${hits.slice(0, 3).map((h, n) => `[${n + 1}] ${esc(C[h.i].src)}`).join(' · ')}</div>`));
+      steps.push(stage('bm25 + n-gram', `<span class="muted">${C.length} chunks scored by keyword (BM25) and by character n-gram similarity, a lightweight stand-in for embeddings.</span>`));
+      steps.push(stage('fuse (RRF)', hits.map((h, n) => `<div class="hit"><span class="nm">[${n + 1}] ${esc(C[h.i].src)}</span><span>n-gram #${h.rs || '–'} · bm25 #${h.rb || '–'}<span class="bar" style="width:${Math.round(h.score / top * 60)}px"></span></span></div>`).join('')));
+      steps.push(stage('top match', `<div class="ans">${hl(C[hits[0].i].html, q)}</div><div class="src">Returned as written from my portfolio. No LLM, nothing generated. sources: ${hits.slice(0, 3).map((h, n) => `[${n + 1}] ${esc(C[h.i].src)}`).join(' · ')}</div>`));
     }
   }
   steps.forEach((s, n) => timers.push(setTimeout(() => out.insertAdjacentHTML('beforeend', s), reduce ? 0 : n * 380)));
